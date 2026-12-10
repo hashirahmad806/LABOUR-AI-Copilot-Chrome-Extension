@@ -1,0 +1,16 @@
+{
+  "name": "@labour-ai/ai-mock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@labour-ai/shared": "workspace:*",
+    "@labour-ai/schemas": "workspace:*"
+  }
+}

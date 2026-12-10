@@ -1,0 +1,22 @@
+.original-description {
+  border-left: 2px solid #d8e2dc;
+  padding-left: 9px;
+  margin: 8px 0 10px;
+}
+
+.original-description span {
+  display: block;
+  color: #89958f;
+  font-size: 9px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.original-description p {
+  color: #68746d;
+  font-size: 10px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}

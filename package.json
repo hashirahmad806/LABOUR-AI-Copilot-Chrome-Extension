@@ -1,0 +1,12 @@
+{
+  "name": "labour-ai-copilot",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "dev:api": "pnpm --filter @labour-ai/api dev",
+    "dev:extension": "pnpm --filter @labour-ai/extension dev"
+  }
+}
