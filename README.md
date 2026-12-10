@@ -26,3 +26,7 @@ The API exposes `/api/health`, `/api/demo/task`, `/api/rules/active`, and `POST 
 - `packages/editor-contracts` — interface for a future inspected LABOUR editor adapter.
 
 See `docs/IMPLEMENTATION_PLAN.md` for remaining implementation phases and `docs/PROJECT_UNDERSTANDING.md` for requirements and unresolved decisions.
+
+## Technical record
+
+The detailed, code-verified technical record is in [docs/record/](docs/record/README.md). It explains the current architecture, component boundaries, implemented demo workflow, API and contracts, mock-only analysis, validation, review gates, testing evidence, and deferred roadmap. Read the [current status](docs/record/14_CURRENT_STATUS_AND_FUTURE_ROADMAP.md) to distinguish working functionality from proposed or authorization-gated work.
