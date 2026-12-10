@@ -1,0 +1,1 @@
+# LABOUR-AI-Copilot-Chrome-Extension
