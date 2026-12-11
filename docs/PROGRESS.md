@@ -1,6 +1,8 @@
 ﻿# LABOUR AI Copilot — Progress
 
-Planning state: **Mock-first foundation stabilized for local testing. Phase 2 functional testing is complete; later implementation phases remain pending approval.** Dependencies were already present in the workspace; no new dependencies were added during stabilization. No containers were started.
+Planning state: **The mock-first foundation has prior verification evidence; the user-facing extension is now an unconnected local workbench with no synthetic task or demo approval. Production provider, LABOUR, persistence, and identity integrations remain gated.** No containers were started for this transition.
+
+Production transition requested by the owner on 2026-12-11. Gemini/Jev use and transfer of company-approved test video/frames to Gemini are approved. Expected deployment is one local app per employee workstation. LABOUR test access and provider credentials are not available; Jev's interface, local identity/storage design, and retention remain open. Production integrations remain gated on these prerequisites.
 
 ## Specification and planning
 
@@ -36,6 +38,9 @@ Planning state: **Mock-first foundation stabilized for local testing. Phase 2 fu
 ## Existing implementation roadmap status
 
 - [x] Mock-first schemas, deterministic validator, mock analyzer and review provider, Hono API, WXT side panel, task/rules loading, segment review, and local demo-only approval are implemented.
+- [x] Local rule-profile workspace: structured segmentation/annotation/review controls, schema-validated JSON import/export, TXT/Markdown text-note import, and browser-local versioned saves. Custom text notes are retained but not interpreted by mock providers. Extension/API typechecks and the production extension build passed.
+- [x] Retire synthetic task and demo-approval UI from the extension. The work queue reports verified integration gaps; rule profiles are saved only as inactive browser-local drafts.
+- [x] Add 8 rule-draft unit tests and extend the mock API suite to 19 tests for supplied profile snapshots, mismatch rejection, and local-origin CORS. All 27 tests passed; API and extension TypeScript checks passed.
 - [ ] Obtain canonical company rules and approved evaluation examples.
 - [ ] Complete authorized LABOUR editor reconnaissance before adding editor integration.
 - [ ] Decide identity/authentication, persistence, hosting, retention, operations, provider data policy, and budget before dependent work.

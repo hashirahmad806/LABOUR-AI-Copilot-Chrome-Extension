@@ -59,6 +59,8 @@ export type RuleProfile = {
   name: string;
   version: number;
   active: boolean;
+  /** Human-entered draft rules. Stored for review; mock providers do not interpret them. */
+  customRules?: string[] | undefined;
   segmentation: SegmentationRules;
   annotation: AnnotationRules;
   review: ReviewRules;

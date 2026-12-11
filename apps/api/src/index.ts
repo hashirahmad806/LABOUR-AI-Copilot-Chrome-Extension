@@ -1,14 +1,27 @@
 import { serve } from "@hono/node-server";
 import { createMockDecisionProvider, createMockVideoAnalysisProvider } from "@labour-ai/ai-mock";
-import { videoAnalysisRequestSchema } from "@labour-ai/schemas";
+import { ruleProfileSchema, videoAnalysisRequestSchema } from "@labour-ai/schemas";
 import { validateSegmentationPlan } from "@labour-ai/segmentation-engine";
 import type { DecisionEvaluationRequest } from "@labour-ai/shared";
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { mockRuleProfile } from "./mock-rule-profile.ts";
 
 export const app = new Hono();
+app.use("*", cors({
+  origin: (origin) => {
+    try {
+      const parsed = new URL(origin);
+      return parsed.protocol === "http:" && ["localhost", "127.0.0.1"].includes(parsed.hostname) ? origin : "";
+    } catch {
+      return "";
+    }
+  },
+  allowMethods: ["GET", "POST", "OPTIONS"],
+  allowHeaders: ["Content-Type"],
+}));
 const videoAnalysis = createMockVideoAnalysisProvider();
 const decisionProvider = createMockDecisionProvider();
 
@@ -43,6 +56,16 @@ app.post("/api/analysis", async (context) => {
   }
 
   const request = parsed.data;
+  const suppliedProfile = request.ruleProfile === undefined
+    ? undefined
+    : ruleProfileSchema.safeParse(request.ruleProfile);
+  if (suppliedProfile && !suppliedProfile.success) {
+    return context.json({ error: "INVALID_RULE_PROFILE" }, 400);
+  }
+  const profile = suppliedProfile?.success ? suppliedProfile.data : mockRuleProfile;
+  if (profile.id !== request.ruleProfileId || profile.version !== request.ruleVersion) {
+    return context.json({ error: "RULE_PROFILE_VERSION_MISMATCH" }, 400);
+  }
   const analysis = await videoAnalysis.analyze(request);
   const plan = {
     videoDurationSeconds: request.durationSeconds,
@@ -50,7 +73,7 @@ app.post("/api/analysis", async (context) => {
     ruleVersion: request.ruleVersion,
     segments: analysis.result.proposedSegments,
   };
-  const validation = validateSegmentationPlan(plan, mockRuleProfile);
+  const validation = validateSegmentationPlan(plan, profile);
 
   const decisions = await Promise.all(analysis.result.proposedSegments.map(async (segment, index) => {
     const original = request.existingSegments[index];
@@ -58,7 +81,7 @@ app.post("/api/analysis", async (context) => {
       originalDescription: original?.description ?? "",
       suggestedDescription: segment.description,
       observations: analysis.result.observations,
-      rules: mockRuleProfile.annotation,
+      rules: profile.annotation,
     };
     return {
       segmentId: segment.id,
@@ -71,7 +94,7 @@ app.post("/api/analysis", async (context) => {
     analysis: analysis.result,
     validation,
     decisions,
-    ruleProfile: mockRuleProfile,
+    ruleProfile: profile,
   });
 });
 

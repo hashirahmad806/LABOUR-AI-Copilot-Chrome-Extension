@@ -4,6 +4,14 @@
 
 Stabilization and functional testing of the current mock-first LABOUR AI Copilot foundation. Testing used synthetic task data and local services only. No company data, external AI provider, paid API, or production LABOUR account was used.
 
+## Local-workbench regression run — 2026-12-11
+
+- **27/27 automated tests passed:** 8 extension rule-profile draft tests and 19 API/segmentation contract tests.
+- Added cases for blank inactive drafts, JSON validation, TXT/Markdown list parsing, version incrementing, local history persistence, corrupt storage, and storage errors.
+- Extended API coverage for caller-supplied validated profile snapshots, profile ID/version mismatch rejection, and localhost-only CORS.
+- TypeScript checks passed for the extension and API. The WXT production extension build passed.
+- The user-facing extension no longer loads the synthetic task or demo-approval flow. Automated tests cover the extracted rule-draft helpers and API contracts; no browser-driven component test framework is configured.
+
 ## Tests performed
 
 - Added and ran Node built-in automated tests for API routes, input validation, provider behavior, segmentation validation, frontend API contracts/error handling, and approval gating.

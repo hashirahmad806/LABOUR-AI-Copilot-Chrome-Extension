@@ -74,6 +74,7 @@ export function requestMockAnalysis(
       ...task,
       ruleProfileId: profile.id,
       ruleVersion: profile.version,
+      ruleProfile: profile,
     }),
   }, mockAnalysisResponseSchema);
 }

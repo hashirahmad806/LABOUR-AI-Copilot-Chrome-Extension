@@ -6,6 +6,7 @@ export const mockRuleProfile: RuleProfile = {
   name: "Development mock rules (not company policy)",
   version: 1,
   active: true,
+  customRules: [],
   segmentation: {
     strategy: "action_based",
     preserveContinuousActions: true,

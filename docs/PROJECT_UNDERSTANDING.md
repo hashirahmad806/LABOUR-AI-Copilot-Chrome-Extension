@@ -98,3 +98,7 @@ The review UI must show the original video, timestamps, original and proposed de
 ## Source limits
 
 This document captures requirements and proposals from the version 1.0 PDF. It does not claim the integrations, environment access, authorizations, accounts, infrastructure, cost assumptions, or existing codebase are already available. Resolve open items with the owner and company before implementing dependent work.
+
+## Owner updates
+
+**2026-12-11:** The owner requested a transition from the mock demo to a production-level product, reports Gemini/Jev use is approved, and confirms company-approved test videos/frames may be sent to Gemini. The expected deployment is a local application on each employee workstation. An authorized LABOUR test environment and provider credentials are not yet available; Jev's concrete interface, local authentication/storage design, and data retention remain open. No live requests or company-data transfer are enabled by this update alone.

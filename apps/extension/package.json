@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wxt",
+    "test": "node --experimental-strip-types --test tests/rule-profile-drafts.test.mjs",
     "build": "wxt build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "verify:dev-entrypoint": "node scripts/verify-sidepanel-dev-entrypoint.mjs"

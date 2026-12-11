@@ -54,6 +54,7 @@ export const videoAnalysisRequestSchema = z.object({
   videoHash: z.string().min(1),
   ruleProfileId: z.string().min(1),
   ruleVersion: z.number().int().positive(),
+  ruleProfile: z.unknown().optional(),
   existingSegments: z.array(z.object({
     start: z.number().finite(),
     end: z.number().finite(),
@@ -81,6 +82,7 @@ export const ruleProfileSchema = z.object({
   name: z.string().min(1),
   version: z.number().int().positive(),
   active: z.boolean(),
+  customRules: z.array(z.string().trim().min(1)).optional(),
   segmentation: z.object({
     strategy: z.literal("action_based"),
     preserveContinuousActions: z.boolean(),

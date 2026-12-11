@@ -6,7 +6,8 @@
   },
   "scripts": {
     "typecheck": "pnpm -r typecheck",
-    "dev:api": "pnpm --filter @labour-ai/api dev",
+    "test": "pnpm -r test",
+    "dev:api:mock": "pnpm --filter @labour-ai/api dev",
     "dev:extension": "pnpm --filter @labour-ai/extension dev"
   }
 }

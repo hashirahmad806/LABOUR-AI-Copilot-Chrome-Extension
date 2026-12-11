@@ -92,6 +92,68 @@ test("POST analysis uses mock providers and returns a valid plan", async () => {
   assert.ok(body.decisions.every((decision) => decision.mode === "mock" && decision.result.status === "REVIEW"));
 });
 
+test("POST analysis uses the supplied validated rule profile snapshot", async () => {
+  const profile = {
+    ...mockRuleProfile,
+    id: "local-profile-17",
+    name: "Imported local draft",
+    version: 17,
+    active: false,
+    customRules: ["Preserve continuous actions."],
+  };
+  const response = await app.request("/api/analysis", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...taskResponse.task,
+      ruleProfileId: profile.id,
+      ruleVersion: profile.version,
+      ruleProfile: profile,
+    }),
+  });
+  assert.equal(response.status, 200);
+  const body = await response.json() as MockAnalysisResponse;
+  assert.equal(body.ruleProfile.id, profile.id);
+  assert.equal(body.ruleProfile.version, profile.version);
+  assert.deepEqual(body.ruleProfile.customRules, profile.customRules);
+});
+
+test("POST analysis rejects a mismatched or invalid supplied rule profile", async () => {
+  const mismatch = await app.request("/api/analysis", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...taskResponse.task,
+      ruleProfileId: "different-id",
+      ruleVersion: mockRuleProfile.version,
+      ruleProfile: mockRuleProfile,
+    }),
+  });
+  assert.equal(mismatch.status, 400);
+  assert.equal((await mismatch.json() as { error: string }).error, "RULE_PROFILE_VERSION_MISMATCH");
+
+  const invalid = await app.request("/api/analysis", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...taskResponse.task,
+      ruleProfileId: mockRuleProfile.id,
+      ruleVersion: mockRuleProfile.version,
+      ruleProfile: {},
+    }),
+  });
+  assert.equal(invalid.status, 400);
+  assert.equal((await invalid.json() as { error: string }).error, "INVALID_RULE_PROFILE");
+});
+
+test("local browser origins receive CORS access and unrelated origins do not", async () => {
+  const local = await app.request("/api/health", { headers: { Origin: "http://localhost:55983" } });
+  assert.equal(local.headers.get("Access-Control-Allow-Origin"), "http://localhost:55983");
+
+  const unrelated = await app.request("/api/health", { headers: { Origin: "https://example.com" } });
+  assert.equal(unrelated.headers.get("Access-Control-Allow-Origin"), null);
+});
+
 test("POST analysis rejects invalid and malformed request bodies", async () => {
   const invalid = await app.request("/api/analysis", {
     method: "POST",
@@ -226,6 +288,7 @@ test("frontend API client requests the task, active rules, and analysis contract
     ...task,
     ruleProfileId: profile.id,
     ruleVersion: profile.version,
+    ruleProfile: profile,
   });
   assert.equal(analysis.mode, "mock");
 });
