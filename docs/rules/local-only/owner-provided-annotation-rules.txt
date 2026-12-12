@@ -1,0 +1,377 @@
+# Slice Task & Text Description Annotation Rules
+
+Full guidance on video slicing standards, violations, special cases, and text description checking/correction.
+
+* **In-page copy from:** 12/12/2026, 11:52 (Lark edits sync to production on a schedule)
+* **Note:** Videos, attachments, and the latest edits are in the Lark / Feishu original.
+
+---
+
+# Part 1: Video Splitting Rules (Simplified Version)
+
+> **Update!** Go check:
+> - *Scenarios (Remain the same action) need to be cut*
+> - *VIII. Abnormal Video Report*
+
+## Mandatory Requirement: Atomic-Level Action Segmentation
+One action = one segment. Segmenting an entire multi-step action into one clip is **not acceptable**.
+- **Examples:** *Pick up* (one clip), *hold* (one clip), *put down* (one clip), *open faucet* (one clip), etc.
+
+### Golden Rules
+1. **One Clip, One Action:** Two independent actions by the same hand cannot appear in the same clip (e.g., picking up a cup and turning the faucet on/off).
+2. **Start & End Hand Visibility:** At both the start and end frames of the clip, the operating hand must be visible **from the wrist upward**.
+   - *Example:* If the left hand picks up an object, the left wrist and above must appear in both the start and end frames.
+   - *Two-hand actions:* At least one hand (wrist and above) must be visible in the frame.
+3. **Insufficient Hand Visibility:** The hand must appear for **at least 90%** of the clip duration. Do not create segments where the hand is continuously invisible for **≥ 1 second**, or invisible for **more than 10%** of the clip.
+4. **Single-Clip Duration Limit:** A single clip must **not exceed 10 seconds**. For long repeated or continuous looping actions, split at least once every 10 seconds. Prefer natural pauses as split points; if there is no clear pause, still split within 10 seconds while keeping each resulting clip compliant with start/end visibility and hand-validity rules.
+
+---
+
+## What Is an Atomic-Level Action?
+
+An **atomic-level action** is the smallest complete, meaningful, and continuous action unit.
+
+A valid segment should:
+- Contain only **one main action**
+- Have **one clear purpose**
+- Show the action from its clear beginning to its clear end
+- Not include another independent action that could be described separately
+
+In most cases, an atomic-level action can be described using one simple action phrase, such as:
+- Pick up the cup
+- Put down the cup
+- Wash the vegetables
+- Turn off the faucet
+- Open the cabinet
+- Take out the bowl
+
+If two actions can be described separately, they should normally be split into separate segments.
+
+### Examples
+- **Incorrect** (multiple atomic actions mixed in one segment):
+  `Pick up the cup → walk to the table → put down the cup`
+  - **Correct:**
+    1. Pick up the cup
+    2. Walk while holding the cup
+    3. Put down the cup
+
+- **Incorrect:**
+  `Wash the vegetables → turn off the faucet`
+  - **Correct:**
+    1. Wash the vegetables
+    2. Turn off the faucet
+
+### Atomic-Level ≠ Splitting Every Tiny Movement
+Do **not** split every small finger movement, hand adjustment, or repeated motion.
+
+---
+
+## I. The Most Fundamental Rule
+
+**Only one main action should be shown in a clip.** Each video clip can contain only one complete main action. When the action changes, cut a new segment.
+
+### Four Aspects to Check Before Repartitioning
+1. Has the operating hand changed (left hand / right hand / both hands)?
+2. Has the action changed?
+3. Has the object of the operation changed?
+4. Is it the same continuous process?
+
+If there are significant changes and it is no longer the same continuous process, cut a new segment.
+
+### Reference & Speed Tips
+- Watch the reference video (`Complete video segmentation process reference display`) before starting annotation.
+- **Speed workflow:** Scrub through the timeline first to understand the video and its actions. Return to the start, find the beginning of an action, press **`N`** to start a segment, play through using **`Space`** or the **right arrow (`➡️`)**, and press **`N`** again when the action ends.
+- **Reference attachments (see Feishu/Lark original):**
+  - `20260314-155819.mp4`
+  - `20260314-172849.mp4`
+  - `20260327-233311.mp4`
+  - `20260327-232536.mp4`
+  - `20260327-195245.mp4`
+  - `20260326-222254.mp4`
+  - `20260314-172849 (1).mp4`
+
+---
+
+## II. Situations Where It Must Be Split
+
+Usually requires cutting when:
+
+- **The method of operation changes:**
+  - Switching from left hand alone to right hand alone, or from one hand to two hands (when not a simultaneous, coordinated process).
+- **The action changes:**
+  - *Pick up the vegetables → Start washing the vegetables*
+  - *Wash vegetables → Turn off the faucet*
+  - *Open the cabinet door → Take out the bowl*
+- **The object changes:**
+  - e.g., switching from getting a cup to using a cloth.
+- **Obvious state-change actions** (normally cut separately because boundaries are clear):
+  - Pick up an object / Put down the object
+  - Open the door / Close the door
+  - Open the cabinet / Close the cabinet
+  - Turn on the faucet / Turn off the faucet
+
+### Scenarios (Remain the Same Action) That Need to Be Cut
+- **Excessively long sweeping or mopping (≥ 15s):** Split into separate segments based on the specific scenario. *(Attachment: `20260630-154029.mp4`)*
+- **Single hand performing distinct action types:** If one hand performs different types of actions in sequence—e.g., right hand applies tape and then smooths it out—split into two separate segments. *(Attachment: `20260630-155749.mp4`)*
+- **Multi-step cloth handling:** Break down into distinct actions—(1) rinsing the cloth in the basin, (2) picking up and wringing out the cloth, and (3) carrying the cloth away—rather than one single action. *(Attachment: `20260630-160515.mp4`)*
+- **Repetitive actions across different items:** Cut separately if different items are involved; however, if a single action takes **less than 0.5 seconds**, it can be disregarded. *(Attachment: `20260630-162052.mp4`)*
+
+---
+
+## III. Situations That Can Be Included in a Segment
+
+- **Same hand, continuous identical action:** Same hand performing continuous actions with no noticeable changes (e.g., continuously wiping the table, cutting vegetables continuously, washing vegetables continuously) → keep in one segment.
+- **Both hands working together simultaneously on the same process:** Left and right hands acting together in a coordinated process (e.g., opening the cabinet with the left hand while taking out a bowl with the right hand, or holding an object with the left hand while handling it with the right) → can be one segment.
+- **Special combined-gesture processes:** Even if hand gestures vary during a unified process, it may be grouped cleanly when appropriate.
+  - *Example (bun-making):* Generally only four steps—(1) Pick up the dough wrapper, (2) Add the filling, (3) Pinch the bun, (4) Put down the bun—without splitting individual finger movements during pinching.
+
+---
+
+## IV. Situations Where Segmentation Is Required During Walking
+
+- **Walking while holding an item:** Segment into a single clip.
+- **Walking without holding anything:** Do not segment; leave blank.
+
+---
+
+## V. Requirements for the Start and End of the Screen
+
+- Both the beginning and end of each segment must show the operator's hand (**wrist and above**).
+- If the hand is not visible at the start or end, the clip does not meet standards.
+
+---
+
+## VI. Special Circumstances
+
+- **Very fast actions (< 0.5 seconds):** Because a standalone clip would be too short, it may be merged with adjacent actions (e.g., quickly pressing a switch or quickly turning off a faucet), though separate cutting is still generally preferred under normal circumstances.
+- **Briefly blocked hand:** If the hand enters a sink, cabinet, or drawer briefly while the action remains continuous and intent is clear, keep it in the current segment.
+- **Hand unseen for a long time:** If the hand is continuously invisible for **≥ 1 second** or invisible for **> 10%** of the section, do not cut it out as a valid segment.
+- **Camera shaking after action ends:** If the action finishes and there is noticeable head/camera shake or a major shot change, end the current segment **before** the shake begins.
+- **Eating / drinking actions:**
+  - *Create a segment:* Picking up food/drink and putting down food/drink (while hand is visible). *(Attachment: `20260624-160045c.mp4`)*
+  - *No segment needed:* The eating / drinking action itself. *(Attachment: `20260624-160045cs.mp4`)*
+- **Using a phone or laptop:** Holding a phone to record, using a phone, or typing on a laptop falls under "using the electronic device"—no further distinction/clips needed. *(Attachment: `20260630-155038.mp4`)*
+- **Hands behind glass:** Do not cut clips for hands seen behind glass. *(Attachment: `20260630-161637.mp4`)*
+
+---
+
+## VII. One-Sentence Memory Version
+
+- Cut again if the **hand changes**, the **action changes**, the **object changes**, or it is **no longer the same continuous process**.
+- Actions like **picking up, putting down, opening, and closing** should generally be cut separately.
+- If **both hands work together** to complete the same process, they can be placed in one segment.
+
+---
+
+## VIII. Abnormal Video Report
+
+If a video is unsuitable for annotation, click **"Task Error"** and stop processing it.
+
+### When to Use "Task Error"
+- No hands in the video
+- Video is too dark to see hands clearly
+- Video mostly shows phone use
+- Video image anomaly (ripple distortion)
+- Video image anomaly (green or black bars, flickering, etc.)
+- Whole video is all white (overexposure) or all dark (underexposure) so hands cannot be recognized
+- Other reasons where the video does not meet annotation requirements
+
+### Reminder
+- Use **"Task Error"** when the **whole video** is unsuitable.
+- If **only a small part** of the video has issues and the rest can be split normally, continue processing the valid part.
+
+### Specific Videos to Mark on Error (See Feishu/Lark Original)
+1. **Visual artifacts** (e.g., green or black line flashing during the video): Report video on error. (`20260625-201214.mp4`, `20260625-201222.mp4`)
+2. **No/minimal hands or extreme exposure** (all white/overexposed or all dark): Mark video on error; severe overexposure can be reported directly as a task exception. (`20260625-200710.mp4`, `20260624-153940.mp4`)
+3. **Not 1st-person angle** (e.g., entire video recorded from a hat/non-1st-person view): Mark video on error. (`20260624-153955.mp4`)
+4. **Black gloves:** Put the task on error without segmenting. (`20260630-160424.mp4`)
+
+---
+
+## Attached: Detailed Slicing Cases
+
+- **Case 1 — Pick up the vegetables and start washing:**
+  - *Error:* `Pick up the vegetables → Place them in the sink → Start washing` in one clip.
+  - *Correct:* Segment 1 = `Pick up the vegetables`; Segment 2 = `Put it in the sink and start washing`.
+- **Case 2 — Wash vegetables and turn off the faucet:**
+  - *Error:* `Wash vegetables → Turn off the faucet` in one clip.
+  - *Correct:* Segment 1 = `Wash vegetables`; Segment 2 = `Turn off the faucet`.
+- **Case 3 — Coordination of left and right hands:**
+  - *Situation:* Open the cabinet door with the left hand and take out the bowl with the right hand.
+  - *Correct:* Can be one clip because both hands work together simultaneously on the same process.
+- **Case 4 — Hand changed, not the same process:**
+  - *Situation:* Put down the cup with the left hand and pause before picking up the cloth with the right hand.
+  - *Correct:* Split into two segments (operation changed, action changed, not the same continuous process).
+- **Case 5 — Do not cut up continuous actions:**
+  - *Situation:* Continuously wiping the table.
+  - *Correct:* Cut from beginning to end into one clip. *(Attachment: `20260224-195103.mp4`)*
+
+---
+
+## Quality Red Line and Inspection Standards (QA)
+
+- **Qualified bottom line:** Describe strictly according to the visual picture with no obvious factual conflicts.
+
+### ❌ Fatal Errors (Directly Rejected; 3 Occurrences = Not Hired)
+1. **Action Mixing (Slice Accuracy):** A slice mixes parts of separate actions (e.g., second half after turning on the faucet + first half before picking up soap) instead of splitting into two slices.
+2. **Hands Reversed:** Left hand marked as right hand, or one hand marked as both hands.
+3. **Start and End Clip Screen:** Each slice's start and end frames must show the operator's **"wrist and above"** area.
+4. **Overlapping Time Periods (Must Be Avoided):** No time overlap between slices *(Error case vs. Correct case shown in original)*.
+
+---
+
+## Shortcut Operations
+
+- **Create a new segment (two methods):**
+  1. Double-click the timeline quickly to create a clip.
+  2. Click on the timeline with the mouse, press **`N`** once, drag the timeline, and press **`N`** again to generate a new clip.
+- **Playback:** Press **`Space`** to play/pause a clip; press **`L`** to loop the current clip.
+- **Quickly play/scrub:** Click a time position or drag the timeline to scrub quickly (press **`Space`** to pause playback).
+- **Delete a clip:** Select the clip first, then press **`X`**.
+- **Edit & adjust:**
+  - **`A` / `S`:** Adjust starting point (start frame)
+  - **`D` / `F`:** Adjust ending point (end frame)
+  - **`B`:** Split at the playhead
+  - **`Ctrl + Z`:** Undo
+- **Select, move, trim & zoom:** Click to select a clip, drag to move it, drag left/right edges to adjust duration, drag the playhead to position, and scroll to zoom the timeline.
+
+---
+---
+
+# Part 2: Text Description Checking & Correction Rules
+
+The goal of this task is to check and correct the current text description.
+The current text description does not need to be fully detailed or perfectly complete, but if it contains clear errors compared with the video, it must be corrected manually.
+
+---
+
+## 1. Core Principle
+
+### 1.1 Focus on Correcting Clear Errors
+The following cases must be corrected:
+
+1. **Action sequence errors**
+   - *Examples:*
+     - Writing *put down* as *pick up*
+     - Writing *close the drawer* as *open the drawer*
+     - Writing *put a trash bag onto the trash can* as *pull a trash bag out of the trash can*
+2. **Action direction or action meaning errors**
+   - *Examples:*
+     - Writing *cut* as *hold*
+     - Writing *wipe* as *move*
+     - Writing *push* as *pull*
+3. **Left / right hand errors**
+   - *Example:* The actual action is done by the left hand, but the description says *right hand*.
+4. **Object errors / hallucinations**
+   - *Examples:*
+     - The sponge is resting in the sink and the person is actually turning off the faucet, but the description says the hand is doing something with the sponge.
+     - Mentioning an object that is not actually being handled.
+5. **Incorrect descriptions in two-hand / multi-object cases**
+   - *Examples:*
+     - The current text description does not correctly describe what the left and right hands are doing.
+     - Multiple objects are being moved, but the description incorrectly describes it as a single wrong action.
+6. **Incorrect positional / spatial descriptions**
+   - *Example:* Writing *pick up the cloth in the upper right corner* when the video actually shows picking up the cloth in the lower left corner.
+   - If a positional description is wrong and is **not necessary** for identifying the action, remove the positional phrase instead of keeping an incorrect location:
+     - *Incorrect:* `right hand pick up the cloth in the upper right corner`
+     - *Acceptable correction:* `right hand pick up a cloth`
+
+### 1.2 Do Not Over-Edit
+If the text description is slightly incomplete or not fully detailed, but the main action is still correct, it is acceptable. Do **not** revise just for wording or style.
+- **Acceptable:** The description is not very detailed, but the main meaning is correct.
+- **Not acceptable:** The description is clearly inconsistent with the video.
+
+---
+
+## 2. Text Description Format
+
+Each description should follow this format:
+
+`[hand] + [action] + [object (optional visible attributes such as color or material)]`
+
+### Examples
+- `right hand pick up a white cup`
+- `left hand open the wooden drawer`
+- `right hand cut vegetables with a stainless steel knife`
+
+### Notes
+- Only describe what is clearly visible in the video.
+- Do not add information that cannot be seen.
+- If color, material, or other attributes are clearly visible and help identify the object, include them whenever possible.
+- If color or material is unclear, do not guess.
+- Action words must be accurate and should not be replaced with vague words:
+  - *pick up* should not be written as *hold*
+  - *cut* should not be written as *move*
+  - *wipe* should not be written as *touch*
+
+---
+
+## 3. Rules for Left / Right Hand, Two Hands, and Multiple Objects
+
+- **3.1 Left and right hands must be correct:** If the current text description mixes up the left and right hands, it must be corrected.
+- **3.2 One segment should normally describe one main action:** In general, one video segment should correspond to one main action.
+- **3.3 If a segment actually contains multiple actions, correct it based on what is visible:** If a segment contains any of the following and the current text description is inaccurate, correct it manually:
+  - The left hand and right hand perform different actions
+  - One hand moves multiple objects in sequence
+  - Both hands jointly or separately interact with multiple objects
+  - The text misses a key action and becomes misleading
+- **3.4 If a segment contains multiple actions, you must also submit the button:** If you find that a segment actually contains multiple actions, you must correct the text description **and** also submit the button:
+  > **"This video segment contains multiple actions"**
+
+  This rule also applies to:
+  - Left hand and right hand performing different actions
+  - One hand quickly handling multiple objects
+  - Both hands handling multiple objects while the current text description is inaccurate
+
+---
+
+## 4. Common Error Examples
+
+The following cases must be corrected:
+
+| Video Shows | Current Text Description |
+| :--- | :--- |
+| Left hand put down a white cup | Right hand pick up a white cup |
+| Close the drawer | Open the drawer |
+| Put a trash bag onto a trash can | Pull a trash bag out of a trash can |
+| Cut something | Hold something |
+| Wipe the table | Move on the table |
+| Turn off the faucet | Doing something with the sponge |
+| Open the cabinet door | Close the cabinet door |
+
+---
+
+## 5. Acceptable Cases
+
+The following cases are acceptable and do not need to be changed just to add more detail:
+- The action itself is correct, but the description is not very detailed.
+- Not all visible attributes are included, but the action is still clear.
+- Not all background information is mentioned, but the main action is correct.
+
+*Example:*
+- **Video:** Right hand picking up a white cup.
+- **Current text description:** `right hand pick up a cup`
+- **Assessment:** Acceptable if the action itself is correct, though including `white` is recommended when clearly visible and helpful for distinguishing the object.
+
+---
+
+## 6. The Most Important Thing to Remember
+
+Your job is **not** to make the text sound nicer. Your job is to **correct clear errors**.
+- If the description is clearly inconsistent with the video, it must be corrected.
+- If it is not fully detailed but still basically correct, it can be kept.
+- If the segment contains multiple actions, you must correct the text **and** also submit:
+  > **"This video segment contains multiple actions"**
+
+---
+
+## DEMO & Reference Cases (See Feishu / Lark Original)
+
+- **Case of normal clip annotating:** `20260424-190220.mp4`
+- **Case of the clip needs to be return:** `20260424-184814.mp4`
+- **Case of original description:**
+  - *Basic Rule No. 1:* If the original description is correct, keep it. (`20260424-230128.mp4`)
+  - *Rule No. 2:* When the original description doesn't match the movement or action, correct it and describe it in detail as it is.
+- **Case of description missing half:** If the original description misses one hand's movement, but the existing hand's description is correct, fill in the missing hand's movement while keeping the existing correct description. (`20260424-232507.mp4`)
+- **Case of only describing the wrong hand:** If the original description only focuses on the non-moving hand (which is also described wrong), delete it and describe the moving hand's movement or action. (`20260425-144000.mp4`)
+- **Case of the description included the non-moving hand:** If one hand has no actual movement or action and the original description includes a wrong action for that hand, delete those parts—though descriptions noting that it is held still / remains still / is idle are acceptable. (`20260425-150850.mp4`)
